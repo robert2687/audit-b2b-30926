@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { readLanguage, translator } from '../i18n';
 export class HttpError extends Error {
   status: number;
@@ -16,7 +17,12 @@ export async function safeFetchJson<T = any>(
   const t = translator(readLanguage());
   const headers = new Headers(init?.headers);
   headers.set('x-ui-language', readLanguage());
-  const backendUrl = process.env.REACT_APP_BACKEND_URL || '';
+  const backendUrl = import.meta.env?.VITE_BACKEND_URL || '';
+  if (typeof window !== 'undefined' && window.origin === 'null' && window.parent !== window) {
+    throw new Error(readLanguage() === 'en'
+      ? 'Sign-in needs the standalone app. The isolated preview cannot reach the server.'
+      : 'Prihlásenie vyžaduje samostatnú aplikáciu. Izolovaný náhľad nemá prístup k serveru.');
+  }
   const url = typeof input === 'string' && input.startsWith('/api/') ? `${backendUrl}${input}` : input;
   const response = await fetch(url, { credentials: "include", ...init, headers });
   const text = await response.text();

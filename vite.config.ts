@@ -68,7 +68,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, 'REACT_APP_');
   const backendUrl = process.env.REACT_APP_BACKEND_URL || env.REACT_APP_BACKEND_URL || '';
   return {
-    define: { 'process.env.REACT_APP_BACKEND_URL': JSON.stringify(backendUrl) },
+    define: { 'import.meta.env.VITE_BACKEND_URL': JSON.stringify(backendUrl) },
     plugins: [react(), tailwindcss(), aistudioMediaPlugin()],
     resolve: {
       alias: {
